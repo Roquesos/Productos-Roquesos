@@ -1,0 +1,99 @@
+{
+  "categorias": [
+    { "id": "quesos", "nombre": "Quesos", "emoji": "🧀" },
+    { "id": "fiambres", "nombre": "Fiambres", "emoji": "🥩" },
+    { "id": "frescos", "nombre": "Frescos", "emoji": "🥛" },
+    { "id": "conservas", "nombre": "Conservas", "emoji": "🫙" },
+    { "id": "aceites", "nombre": "Aceites", "emoji": "🫒" }
+  ],
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Burrata Arrivata",
+      "categoria": "frescos",
+      "peso": "250 g",
+      "precio": 13899,
+      "descripcion": "Burrata fresca importada, cremosa por dentro.",
+      "imagen": "https://images.unsplash.com/photo-1608897013039-887f21d8c804?w=400&q=80",
+      "destacado": true
+    },
+    {
+      "id": 2,
+      "nombre": "Provolone Sardo Reggianito",
+      "categoria": "quesos",
+      "peso": "100 g",
+      "precio": 3850,
+      "descripcion": "Queso semiduro de sabor intenso y picante.",
+      "imagen": "https://images.unsplash.com/photo-1452195100486-9cc805987862?w=400&q=80",
+      "destacado": true
+    },
+    {
+      "id": 3,
+      "nombre": "Queso Gruyère La Quesera",
+      "categoria": "quesos",
+      "peso": "100 g",
+      "precio": 3290,
+      "descripcion": "Gruyère con agujeros característicos y aroma suave.",
+      "imagen": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?w=400&q=80",
+      "destacado": true
+    },
+    {
+      "id": 4,
+      "nombre": "Jamón Crudo",
+      "categoria": "fiambres",
+      "peso": "100 g",
+      "precio": 5990,
+      "descripcion": "Jamón crudo estacionado, cortado fino.",
+      "imagen": "https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=80",
+      "destacado": true
+    },
+    {
+      "id": 5,
+      "nombre": "Salame Milano Cagnoli",
+      "categoria": "fiambres",
+      "peso": "100 g",
+      "precio": 2990,
+      "descripcion": "Salame de grano fino, suave y aromático.",
+      "imagen": "https://images.unsplash.com/photo-1609167830220-7164aa360951?w=400&q=80",
+      "destacado": true
+    },
+    {
+      "id": 6,
+      "nombre": "Aceitunas Negras en Aceite",
+      "categoria": "conservas",
+      "peso": "200 g",
+      "precio": 2200,
+      "descripcion": "Aceitunas negras curadas en aceite de oliva.",
+      "imagen": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=80",
+      "destacado": false
+    },
+    {
+      "id": 7,
+      "nombre": "Aceite de Oliva Extra Virgen",
+      "categoria": "aceites",
+      "peso": "500 ml",
+      "precio": 4500,
+      "descripcion": "Primera prensada en frío, cosecha propia.",
+      "imagen": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=80",
+      "destacado": false
+    },
+    {
+      "id": 8,
+      "nombre": "Mozzarella Fior di Latte",
+      "categoria": "frescos",
+      "peso": "250 g",
+      "precio": 4200,
+      "descripcion": "Mozzarella fresca de vaca, elástica y suave.",
+      "imagen": "https://images.unsplash.com/photo-1607227631792-5539d70c9c92?w=400&q=80",
+      "destacado": false
+    }
+  ],
+  "config": {
+    "whatsapp": "5491173602038",
+    "nombre_negocio": "Roquesos Distribuidora Gastronómica",
+    "instagram": "@roquesos.distribuidora",
+    "telefono": "11 7360-2038",
+    "email": "roquesos.distribuidora@gmail.com",
+    "zonas_envio": "CABA • GBA Norte • Consultar al interior"
+  }
+}

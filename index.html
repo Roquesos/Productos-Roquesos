@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roquesos – Distribuidora Gastronómica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── TOKENS ─────────────────────────────────────── */
+    :root {
+      --negro:    #111009;
+      --oscuro:   #1a1710;
+      --dorado:   #c9922a;
+      --dorado-l: #e8b84b;
+      --crema:    #f5f0e8;
+      --gris:     #6b6457;
+      --blanco:   #ffffff;
+      --radius:   6px;
+      --sombra:   0 4px 24px rgba(0,0,0,0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--negro);
+      color: var(--crema);
+      min-height: 100vh;
+    }
+
+    img { display: block; width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* ── TOPBAR ─────────────────────────────────────── */
+    .topbar {
+      background: var(--dorado);
+      color: var(--negro);
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 7px 16px;
+    }
+
+    /* ── NAV ────────────────────────────────────────── */
+    nav {
+      background: var(--oscuro);
+      border-bottom: 1px solid rgba(201,146,42,0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--dorado);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dorado);
+    }
+    .logo-text {
+      line-height: 1.1;
+    }
+    .logo-text strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.15em;
+      color: var(--crema);
+    }
+    .logo-text span {
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      color: var(--gris);
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crema);
+      opacity: 0.75;
+      transition: opacity .2s, color .2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.activo { opacity: 1; color: var(--dorado); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .btn-carrito {
+      background: var(--dorado);
+      color: var(--negro);
+      border: none;
+      padding: 9px 18px;
+      border-radius: var(--radius);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background .2s;
+      position: relative;
+    }
+    .btn-carrito:hover { background: var(--dorado-l); }
+    .carrito-badge {
+      background: var(--negro);
+      color: var(--dorado);
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    /* ── HERO ───────────────────────────────────────── */
+    .hero {
+      background: var(--oscuro);
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400&q=70') center/cover no-repeat;
+      opacity: 0.22;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px;
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.1;
+      color: var(--crema);
+      margin-bottom: 8px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--dorado-l);
+    }
+    .hero p {
+      color: rgba(245,240,232,0.7);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin: 20px 0 32px;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--dorado);
+      color: var(--negro);
+      border: none;
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      transition: background .2s, transform .1s;
+    }
+    .btn-primary:hover { background: var(--dorado-l); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--crema);
+      border: 1px solid rgba(245,240,232,0.35);
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover { border-color: var(--dorado); color: var(--dorado); }
+
+    /* ── CATEGORÍAS ─────────────────────────────────── */
+    .categorias {
+      background: var(--negro);
+      padding: 48px 24px;
+    }
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--crema);
+    }
+    .section-link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      transition: color .2s;
+    }
+    .section-link:hover { color: var(--dorado-l); }
+
+    .cats-grid {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cat-chip {
+      background: var(--oscuro);
+      border: 1px solid rgba(201,146,42,0.2);
+      border-radius: 40px;
+      padding: 10px 22px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--crema);
+      cursor: pointer;
+      transition: background .2s, border-color .2s, color .2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cat-chip:hover,
+    .cat-chip.activo {
+      background: var(--dorado);
+      border-color: var(--dorado);
+      color: var(--negro);
+    }
+
+    /* ── PRODUCTOS ──────────────────────────────────── */
+    .productos {
+      background: var(--negro);
+      padding: 0 24px 64px;
+    }
+    .productos-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .producto-card {
+      background: var(--oscuro);
+      border: 1px solid rgba(201,146,42,0.12);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .producto-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(201,146,42,0.4);
+      box-shadow: var(--sombra);
+    }
+    .producto-img {
+      height: 180px;
+      overflow: hidden;
+      position: relative;
+    }
+    .producto-img img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform .3s;
+    }
+    .producto-card:hover .producto-img img { transform: scale(1.05); }
+    .producto-body {
+      padding: 16px;
+    }
+    .producto-cat {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      margin-bottom: 6px;
+    }
+    .producto-nombre {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      line-height: 1.3;
+      color: var(--crema);
+      margin-bottom: 4px;
+    }
+    .producto-peso {
+      font-size: 0.72rem;
+      color: var(--gris);
+      margin-bottom: 12px;
+    }
+    .producto-precio {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--dorado-l);
+      margin-bottom: 14px;
+    }
+    .btn-agregar {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--dorado);
+      color: var(--dorado);
+      padding: 9px;
+      border-radius: var(--radius);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      transition: background .2s, color .2s;
+    }
+    .btn-agregar:hover {
+      background: var(--dorado);
+      color: var(--negro);
+    }
+    .btn-agregar.en-carrito {
+      background: var(--dorado);
+      color: var(--negro);
+    }
+
+    /* ── BANNER PICADA ──────────────────────────────── */
+    .banner-picada {
+      background: var(--oscuro);
+      border-top: 1px solid rgba(201,146,42,0.2);
+      border-bottom: 1px solid rgba(201,146,42,0.2);
+      padding: 56px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .banner-picada::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1200&q=60') center/cover;
+      opacity: 0.12;
+    }
+    .banner-picada-inner {
+      position: relative;
+      z-index: 1;
+    }
+    .banner-picada h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--crema);
+      margin-bottom: 12px;
+    }
+    .banner-picada p {
+      color: rgba(245,240,232,0.65);
+      margin-bottom: 28px;
+      font-size: 1rem;
+    }
+
+    /* ── BENEFICIOS ─────────────────────────────────── */
+    .beneficios {
+      background: var(--negro);
+      padding: 48px 24px;
+      border-top: 1px solid rgba(201,146,42,0.1);
+    }
+    .beneficios-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+      text-align: center;
+    }
+    .beneficio-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .beneficio-titulo {
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--crema);
+      margin-bottom: 6px;
+    }
+    .beneficio-desc {
+      font-size: 0.78rem;
+      color: var(--gris);
+    }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+    footer {
+      background: #0c0b09;
+      padding: 48px 24px 24px;
+      border-top: 1px solid rgba(201,146,42,0.2);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand .logo-text strong { font-size: 1.1rem; }
+    .footer-brand p {
+      font-size: 0.8rem;
+      color: var(--gris);
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+    .footer-col h4 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      margin-bottom: 16px;
+    }
+    .footer-col p,
+    .footer-col a {
+      font-size: 0.82rem;
+      color: var(--gris);
+      display: block;
+      margin-bottom: 8px;
+      transition: color .2s;
+    }
+    .footer-col a:hover { color: var(--crema); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: rgba(107,100,87,0.6);
+    }
+
+    /* ── CARRITO LATERAL ────────────────────────────── */
+    .carrito-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+    .carrito-overlay.abierto {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .carrito-panel {
+      position: fixed;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 380px;
+      max-width: 100vw;
+      background: var(--oscuro);
+      border-left: 1px solid rgba(201,146,42,0.25);
+      z-index: 201;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .3s cubic-bezier(.4,0,.2,1);
+    }
+    .carrito-panel.abierto { transform: translateX(0); }
+
+    .carrito-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .carrito-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+    }
+    .btn-cerrar {
+      background: none;
+      border: none;
+      color: var(--gris);
+      font-size: 1.4rem;
+      line-height: 1;
+      transition: color .2s;
+    }
+    .btn-cerrar:hover { color: var(--crema); }
+
+    .carrito-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 24px;
+    }
+    .carrito-vacio {
+      text-align: center;
+      padding: 48px 0;
+      color: var(--gris);
+      font-size: 0.9rem;
+    }
+    .carrito-vacio .icon { font-size: 3rem; margin-bottom: 12px; }
+
+    .carrito-item {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .carrito-item-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .carrito-item-img img {
+      height: 100%;
+      object-fit: cover;
+    }
+    .carrito-item-info h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--crema);
+      margin-bottom: 4px;
+    }
+    .carrito-item-info span {
+      font-size: 0.72rem;
+      color: var(--gris);
+    }
+    .carrito-item-controles {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .carrito-item-precio {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--dorado-l);
+    }
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      background: rgba(255,255,255,0.08);
+      border: none;
+      color: var(--crema);
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      font-size: 1rem;
+      transition: background .2s;
+    }
+    .qty-btn:hover { background: var(--dorado); color: var(--negro); }
+    .qty-num {
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .carrito-footer {
+      padding: 20px 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .subtotal-label { font-size: 0.82rem; color: var(--gris); }
+    .subtotal-monto {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--crema);
+    }
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      padding: 15px;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: background .2s, transform .1s;
+    }
+    .btn-whatsapp:hover { background: #1ebe5a; transform: translateY(-1px); }
+    .btn-whatsapp svg { width: 20px; height: 20px; fill: currentColor; }
+    .carrito-nota {
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--gris);
+      margin-top: 10px;
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .hero-inner { padding: 48px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">🚚 Envíos a CABA y GBA Norte &nbsp;•&nbsp; Consultá por envíos al interior &nbsp;•&nbsp; 📞 11 7360-2038</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-icon">R</div>
+      <div class="logo-text">
+        <strong>ROQUESOS</strong>
+        <span>Distribuidora Gastronómica</span>
+      </div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" class="activo">Inicio</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#picada">Picadas</a></li>
+      <li><a href="#footer">Contacto</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-carrito" id="btnAbrirCarrito">
+        🛒 Mi pedido
+        <span class="carrito-badge" id="badgeCarrito">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner" style="max-width:1200px;margin:0 auto;padding:64px 24px;position:relative;z-index:1;">
+    <p class="hero-eyebrow">Selección gourmet desde 2018</p>
+    <h1>Quesos, Fiambres<br>y Productos Gourmet<br><em>para disfrutar siempre</em></h1>
+    <p>Seleccionamos los mejores productos para que cada momento sea especial.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})">Ver catálogo →</button>
+      <a href="https://wa.me/5491173602038" target="_blank" class="btn-outline">💬 WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORÍAS -->
+<section class="categorias">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 class="section-title">Categorías</h2>
+    </div>
+    <div class="cats-grid" id="catsGrid">
+      <button class="cat-chip activo" data-cat="todos">🍽️ Todos</button>
+      <!-- Se generan dinámicamente -->
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="productos" id="productos">
+  <div class="section-header section-inner" style="margin-bottom:24px">
+    <h2 class="section-title">Productos</h2>
+    <a href="#" class="section-link" onclick="filtrarCat('todos');return false;">Ver todos</a>
+  </div>
+  <div class="productos-grid" id="productosGrid">
+    <!-- Se generan dinámicamente -->
+  </div>
+</section>
+
+<!-- BANNER PICADA -->
+<section class="banner-picada" id="picada">
+  <div class="banner-picada-inner">
+    <h2>Armá tu Picada</h2>
+    <p>Te ayudamos a elegir los mejores productos para cada ocasión.</p>
+    <a href="https://wa.me/5491173602038?text=Hola!%20Quiero%20armar%20una%20picada" target="_blank" class="btn-primary" style="display:inline-block">Armar mi picada →</a>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="beneficios">
+  <div class="beneficios-grid">
+    <div>
+      <div class="beneficio-icon">🚚</div>
+      <div class="beneficio-titulo">Envíos Rápidos</div>
+      <div class="beneficio-desc">A CABA y GBA Norte</div>
+    </div>
+    <div>
+      <div class="beneficio-icon">🏆</div>
+      <div class="beneficio-titulo">Productos Premium</div>
+      <div class="beneficio-desc">Seleccionados con excelencia</div>
+    </div>
+    <div>
+      <div class="beneficio-icon">💬</div>
+      <div class="beneficio-titulo">Pedí por WhatsApp</div>
+      <div class="beneficio-desc">Rápido y fácil</div>
+    </div>
+    <div>
+      <div class="beneficio-icon">🔒</div>
+      <div class="beneficio-titulo">Pago Contra Entrega</div>
+      <div class="beneficio-desc">Efectivo o transferencia</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon">R</div>
+        <div class="logo-text">
+          <strong>ROQUESOS</strong>
+          <span>Distribuidora Gastronómica</span>
+        </div>
+      </div>
+      <p>Quesos, fiambres y productos gourmet seleccionados para que cada momento sea especial.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <a href="tel:1173602038">📞 11 7360-2038</a>
+      <a href="https://wa.me/5491173602038" target="_blank">💬 WhatsApp</a>
+      <a href="mailto:roquesos.distribuidora@gmail.com">✉️ roquesos.distribuidora@gmail.com</a>
+      <a href="https://instagram.com/roquesos.distribuidora" target="_blank">📸 @roquesos.distribuidora</a>
+    </div>
+    <div class="footer-col">
+      <h4>Zonas de Envío</h4>
+      <p>CABA</p>
+      <p>GBA Norte</p>
+      <p>Consultar al interior</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 Roquesos Distribuidora Gastronómica. Todos los derechos reservados.</div>
+</footer>
+
+<!-- CARRITO OVERLAY -->
+<div class="carrito-overlay" id="carritoOverlay" onclick="cerrarCarrito()"></div>
+
+<!-- CARRITO PANEL -->
+<div class="carrito-panel" id="carritoPanel">
+  <div class="carrito-header">
+    <h3>Tu pedido</h3>
+    <button class="btn-cerrar" onclick="cerrarCarrito()">✕</button>
+  </div>
+  <div class="carrito-items" id="carritoItems">
+    <div class="carrito-vacio">
+      <div class="icon">🧀</div>
+      <p>Tu pedido está vacío.<br>Agregá productos para comenzar.</p>
+    </div>
+  </div>
+  <div class="carrito-footer" id="carritoFooter" style="display:none">
+    <div class="subtotal-row">
+      <span class="subtotal-label">Subtotal</span>
+      <span class="subtotal-monto" id="subtotalMonto">$0</span>
+    </div>
+    <button class="btn-whatsapp" id="btnWhatsapp">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Confirmar pedido por WhatsApp
+    </button>
+    <p class="carrito-nota">Te vamos a redirigir a WhatsApp para confirmar tu pedido</p>
+  </div>
+</div>
+
+<script>
+  // ── ESTADO ────────────────────────────────────────
+  let datos = { categorias: [], productos: [], config: {} };
+  let carrito = {};
+  let catActiva = 'todos';
+
+  // ── CARGA DE DATOS ────────────────────────────────
+  async function cargarDatos() {
+    try {
+      const res = await fetch('productos.json?v=' + Date.now());
+      datos = await res.json();
+    } catch(e) {
+      console.warn('No se pudo cargar productos.json, usando datos de muestra.');
+      datos = datosDeMuestra();
+    }
+    renderCategorias();
+    renderProductos();
+  }
+
+  // ── RENDER CATEGORÍAS ────────────────────────────
+  function renderCategorias() {
+    const grid = document.getElementById('catsGrid');
+    grid.innerHTML = '<button class="cat-chip activo" data-cat="todos" onclick="filtrarCat(\'todos\')">🍽️ Todos</button>';
+    datos.categorias.forEach(c => {
+      grid.innerHTML += `<button class="cat-chip" data-cat="${c.id}" onclick="filtrarCat('${c.id}')">${c.emoji} ${c.nombre}</button>`;
+    });
+  }
+
+  function filtrarCat(cat) {
+    catActiva = cat;
+    document.querySelectorAll('.cat-chip').forEach(el => {
+      el.classList.toggle('activo', el.dataset.cat === cat);
+    });
+    renderProductos();
+  }
+
+  // ── RENDER PRODUCTOS ─────────────────────────────
+  function renderProductos() {
+    const grid = document.getElementById('productosGrid');
+    const lista = catActiva === 'todos'
+      ? datos.productos
+      : datos.productos.filter(p => p.categoria === catActiva);
+
+    if (lista.length === 0) {
+      grid.innerHTML = '<p style="color:var(--gris);grid-column:1/-1;text-align:center;padding:48px 0">No hay productos en esta categoría.</p>';
+      return;
+    }
+
+    grid.innerHTML = lista.map(p => {
+      const enCarrito = carrito[p.id] > 0;
+      const catObj = datos.categorias.find(c => c.id === p.categoria) || {};
+      return `
+        <div class="producto-card">
+          <div class="producto-img">
+            <img src="${p.imagen}" alt="${p.nombre}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1452195100486-9cc805987862?w=400&q=80'">
+          </div>
+          <div class="producto-body">
+            <div class="producto-cat">${catObj.emoji || ''} ${catObj.nombre || p.categoria}</div>
+            <div class="producto-nombre">${p.nombre}</div>
+            <div class="producto-peso">${p.peso}</div>
+            <div class="producto-precio">$${p.precio.toLocaleString('es-AR')}</div>
+            <button class="btn-agregar ${enCarrito ? 'en-carrito' : ''}" onclick="agregarAlCarrito(${p.id})">
+              ${enCarrito ? '✓ Agregado' : '+ Agregar'}
+            </button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // ── CARRITO ───────────────────────────────────────
+  function agregarAlCarrito(id) {
+    carrito[id] = (carrito[id] || 0) + 1;
+    actualizarCarrito();
+    abrirCarrito();
+    renderProductos();
+  }
+
+  function cambiarCantidad(id, delta) {
+    const nueva = (carrito[id] || 0) + delta;
+    if (nueva <= 0) {
+      delete carrito[id];
+    } else {
+      carrito[id] = nueva;
+    }
+    actualizarCarrito();
+    renderProductos();
+  }
+
+  function actualizarCarrito() {
+    const total = Object.values(carrito).reduce((a, b) => a + b, 0);
+    document.getElementById('badgeCarrito').textContent = total;
+
+    const itemsEl = document.getElementById('carritoItems');
+    const footerEl = document.getElementById('carritoFooter');
+    const ids = Object.keys(carrito).filter(id => carrito[id] > 0);
+
+    if (ids.length === 0) {
+      itemsEl.innerHTML = `<div class="carrito-vacio"><div class="icon">🧀</div><p>Tu pedido está vacío.<br>Agregá productos para comenzar.</p></div>`;
+      footerEl.style.display = 'none';
+      return;
+    }
+
+    let subtotal = 0;
+    itemsEl.innerHTML = ids.map(id => {
+      const p = datos.productos.find(x => x.id == id);
+      if (!p) return '';
+      const qty = carrito[id];
+      const sub = p.precio * qty;
+      subtotal += sub;
+      return `
+        <div class="carrito-item">
+          <div class="carrito-item-img"><img src="${p.imagen}" alt="${p.nombre}" onerror="this.src='https://images.unsplash.com/photo-1452195100486-9cc805987862?w=400&q=80'"></div>
+          <div class="carrito-item-info">
+            <h4>${p.nombre}</h4>
+            <span>${p.peso}</span>
+          </div>
+          <div class="carrito-item-controles">
+            <span class="carrito-item-precio">$${sub.toLocaleString('es-AR')}</span>
+            <div class="qty-ctrl">
+              <button class="qty-btn" onclick="cambiarCantidad(${id}, -1)">−</button>
+              <span class="qty-num">${qty}</span>
+              <button class="qty-btn" onclick="cambiarCantidad(${id}, 1)">+</button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    document.getElementById('subtotalMonto').textContent = '$' + subtotal.toLocaleString('es-AR');
+    footerEl.style.display = 'block';
+
+    // Armar mensaje WhatsApp
+    const lineas = ids.map(id => {
+      const p = datos.productos.find(x => x.id == id);
+      return `• ${p.nombre} (${p.peso}) x${carrito[id]} = $${(p.precio * carrito[id]).toLocaleString('es-AR')}`;
+    });
+    const msg = encodeURIComponent(
+      `¡Hola! Quiero hacer el siguiente pedido:\n\n${lineas.join('\n')}\n\n*Total: $${subtotal.toLocaleString('es-AR')}*\n\nPor favor confirmar disponibilidad y envío. ¡Gracias!`
+    );
+    document.getElementById('btnWhatsapp').onclick = () => {
+      window.open(`https://wa.me/${datos.config.whatsapp}?text=${msg}`, '_blank');
+    };
+  }
+
+  function abrirCarrito() {
+    document.getElementById('carritoOverlay').classList.add('abierto');
+    document.getElementById('carritoPanel').classList.add('abierto');
+    document.body.style.overflow = 'hidden';
+  }
+  function cerrarCarrito() {
+    document.getElementById('carritoOverlay').classList.remove('abierto');
+    document.getElementById('carritoPanel').classList.remove('abierto');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('btnAbrirCarrito').addEventListener('click', abrirCarrito);
+
+  // ── DATOS DE MUESTRA (fallback) ───────────────────
+  function datosDeMuestra() {
+    return {
+      categorias: [
+        {id:'quesos',nombre:'Quesos',emoji:'🧀'},
+        {id:'fiambres',nombre:'Fiambres',emoji:'🥩'},
+        {id:'frescos',nombre:'Frescos',emoji:'🥛'}
+      ],
+      productos: [
+        {id:1,nombre:'Burrata Arrivata',categoria:'frescos',peso:'250 g',precio:13899,imagen:'https://images.unsplash.com/photo-1608897013039-887f21d8c804?w=400&q=80',destacado:true},
+        {id:2,nombre:'Provolone Sardo',categoria:'quesos',peso:'100 g',precio:3850,imagen:'https://images.unsplash.com/photo-1452195100486-9cc805987862?w=400&q=80',destacado:true},
+        {id:3,nombre:'Jamón Crudo',categoria:'fiambres',peso:'100 g',precio:5990,imagen:'https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=80',destacado:true}
+      ],
+      config: {whatsapp:'5491173602038',nombre_negocio:'Roquesos'}
+    };
+  }
+
+  // ── INIT ──────────────────────────────────────────
+  cargarDatos();
+</script>
+</body>
+</html>
